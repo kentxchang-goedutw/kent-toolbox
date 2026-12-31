@@ -7,8 +7,8 @@
   <key>CFBundleExecutable</key><string>ToolBox</string>
   <key>CFBundleIconFile</key><string>app</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.7.0</string>
-  <key>CFBundleVersion</key><string>1.7.0</string>
+  <key>CFBundleShortVersionString</key><string>1.7.1</string>
+  <key>CFBundleVersion</key><string>1.7.1</string>
   <key>CFBundleDevelopmentRegion</key><string>zh_TW</string>
   <key>CFBundleLocalizations</key><array><string>zh_TW</string></array>
   <key>LSMinimumSystemVersion</key><string>14.0</string>

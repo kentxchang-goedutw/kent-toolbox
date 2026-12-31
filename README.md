@@ -24,7 +24,7 @@
 
 ### Mac 版
 
-> Mac 下載版目前是 **1.5.0**（71 個工具），還沒有「簡易試卷製圖工具」、「心智圖工具」和「期末評語助手」。1.7.0 的 Mac 版之後提供。
+> Mac 下載版目前是 **1.5.0**（71 個工具），還沒有「簡易試卷製圖工具」、「心智圖工具」和「期末評語助手」。1.7.1 的 Mac 版之後提供。
 
 適用 **Apple 晶片（M1 以後）的 Mac，建議 macOS 15 以後**。Intel 晶片的 Mac 不能使用，macOS 14 還沒有測試過。
 
@@ -273,7 +273,7 @@ PDF 和圖片、文字、Excel 互相轉換。
 ## 原始碼
 
 - `Windows版/原始碼`：程式的完整原始碼。安裝 .NET 10 SDK 後執行 `build.cmd` 就能打包。
-- `Mac版/原始碼`：Mac 版的完整原始碼，不需要 Windows 版的檔案。原始碼已更新到 1.7.0，下載檔還沒有重新打包。打包方式見 [Mac 版說明](Mac版/README.md)。
+- `Mac版/原始碼`：Mac 版的完整原始碼，不需要 Windows 版的檔案。原始碼已更新到 1.7.1，下載檔還沒有重新打包。打包方式見 [Mac 版說明](Mac版/README.md)。
 - `ffmpeg原始碼`：影音元件 FFmpeg 的完整原始碼和編譯方式。
 - 程式檔（exe、zip）超過 GitHub 單一檔案 100 MB 的上限，所以放在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases)。
 

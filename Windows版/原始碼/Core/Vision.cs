@@ -47,16 +47,17 @@ public static unsafe class Vision
     /// <summary>找出照片裡的臉（像素座標）。大合照會放大分區再找一次，遠處的小臉也找得到。</summary>
     public static List<SKRect> Faces(SKBitmap src, float min = 0.6f)
     {
-        var s = Load(ref _face, "yunet.onnx"); var all = new List<(SKRect R, float S)>(); Scan(new SKRectI(0, 0, src.Width, src.Height)); int side = Math.Max(src.Width, src.Height);
+        var s = Load(ref _face, "yunet.onnx"); var all = new List<(SKRect R, float S, bool Cut)>(); Scan(new SKRectI(0, 0, src.Width, src.Height)); int side = Math.Max(src.Width, src.Height);
         foreach (int n in new[] { 2, 4 }) { if (side < 640 * n * 0.9) break; double tw = (double)src.Width / n, th = (double)src.Height / n; if (n == 4 && side < 2500) break; for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) Scan(new SKRectI((int)Math.Max(0, (i - 0.15) * tw), (int)Math.Max(0, (j - 0.15) * th), (int)Math.Min(src.Width, (i + 1.15) * tw), (int)Math.Min(src.Height, (j + 1.15) * th))); }
-        var o = new List<SKRect>(); foreach (var (r, _) in all.OrderByDescending(x => x.S)) if (!o.Any(q => Over(q, r) > 0.35)) o.Add(r); return o;
+        // 碰到分區邊界的框可能只有半張臉，排在完整的框後面；和完整的臉重疊就不要
+        var o = new List<SKRect>(); foreach (var (r, _, cut) in all.OrderBy(x => x.Cut).ThenByDescending(x => x.S)) if (!o.Any(q => Over(q, r) > (cut ? 0.2 : 0.35))) o.Add(r); return o;
         static double Over(SKRect a, SKRect b) { float w = Math.Min(a.Right, b.Right) - Math.Max(a.Left, b.Left), h = Math.Min(a.Bottom, b.Bottom) - Math.Max(a.Top, b.Top); return w <= 0 || h <= 0 ? 0 : w * h / Math.Min(a.Width * a.Height, b.Width * b.Height); }
         void Scan(SKRectI z)
         {
             const int N = 640; float k = Math.Min((float)N / z.Width, (float)N / z.Height); using var b = new SKBitmap(new SKImageInfo(N, N, SKColorType.Bgra8888, SKAlphaType.Opaque)); using (var c = new SKCanvas(b)) { c.Clear(SKColors.Black); using var p = new SKPaint { FilterQuality = SKFilterQuality.Medium }; c.DrawBitmap(src, new SKRect(z.Left, z.Top, z.Right, z.Bottom), new SKRect(0, 0, z.Width * k, z.Height * k), p); }
             var t = new DenseTensor<float>(new[] { 1, 3, N, N }); byte* px = (byte*)b.GetPixels(); for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) for (int c = 0; c < 3; c++) t[0, c, y, x] = px[y * b.RowBytes + x * 4 + c];
             using var r = s.Run(new[] { NamedOnnxValue.CreateFromTensor(s.InputMetadata.Keys.First(), t) }); float[] G(string n) => r.First(x => x.Name == n).AsEnumerable<float>().ToArray();
-            foreach (int st in new[] { 8, 16, 32 }) { var cls = G("cls_" + st); var ob = G("obj_" + st); var bb = G("bbox_" + st); int cols = N / st; for (int i = 0; i < cls.Length; i++) { float sc = MathF.Sqrt(Math.Clamp(cls[i], 0, 1) * Math.Clamp(ob[i], 0, 1)); if (sc < min) continue; float cx = (i % cols + bb[i * 4]) * st, cy = (i / cols + bb[i * 4 + 1]) * st, w = MathF.Exp(bb[i * 4 + 2]) * st, h = MathF.Exp(bb[i * 4 + 3]) * st; all.Add((new SKRect(z.Left + (cx - w / 2) / k, z.Top + (cy - h / 2) / k, z.Left + (cx + w / 2) / k, z.Top + (cy + h / 2) / k), sc)); } }
+            foreach (int st in new[] { 8, 16, 32 }) { var cls = G("cls_" + st); var ob = G("obj_" + st); var bb = G("bbox_" + st); int cols = N / st; for (int i = 0; i < cls.Length; i++) { float sc = MathF.Sqrt(Math.Clamp(cls[i], 0, 1) * Math.Clamp(ob[i], 0, 1)); if (sc < min) continue; float cx = (i % cols + bb[i * 4]) * st, cy = (i / cols + bb[i * 4 + 1]) * st, w = MathF.Exp(bb[i * 4 + 2]) * st, h = MathF.Exp(bb[i * 4 + 3]) * st; var q = new SKRect(z.Left + (cx - w / 2) / k, z.Top + (cy - h / 2) / k, z.Left + (cx + w / 2) / k, z.Top + (cy + h / 2) / k); float m = 8 / k; all.Add((q, sc, z.Left > 0 && q.Left < z.Left + m || z.Top > 0 && q.Top < z.Top + m || z.Right < src.Width && q.Right > z.Right - m || z.Bottom < src.Height && q.Bottom > z.Bottom - m)); } }
         }
     }
 }

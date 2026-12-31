@@ -1940,8 +1940,40 @@ var MT = (function () {
       var o = poly([[p[0] + u[0] * s, p[1] + u[1] * s], [p[0] + (u[0] + v[0]) * s, p[1] + (u[1] + v[1]) * s], [p[0] + v[0] * s, p[1] + v[1] * s]], null, INK, 1.5, true);
       o.Kind = 'Shape'; o.Tag = 'dim|' + inst; return o;
     }
+    // 邊長標示的位置：預設在圖形外側（洞的標示在洞內）；放不下就改到邊的另一側；兩側都擠、又有等長的對邊標了，就省略
+    function placeDims(sides, others, loops) {
+      var segs = [], done = others.map(function (o) { return o.Runs ? textBox(o.X + o.W / 2, o.Y + o.H / 2, o.Runs[0].Text) : [o.X, o.Y, o.X + o.W, o.Y + o.H]; }), out = [], rest = [];
+      loops.forEach(function (L) { L.forEach(function (q, i) { segs.push([L[(i + L.length - 1) % L.length].p, q.p]); }); });
+      function textBox(x, y, str) { var w = (str.length + 2) * 5 + 2; return [x - w, y - 11, x + w, y + 11]; }   // 國字 20、數字 10
+      function hits(b) {
+        var n = done.filter(function (d) { return b[0] < d[2] && d[0] < b[2] && b[1] < d[3] && d[1] < b[3]; }).length;
+        return n + segs.filter(function (s) {   // 線段穿過文字框
+          var t0 = 0, t1 = 1;
+          for (var k = 0; k < 2; k++) {
+            var p = s[0][k], d = s[1][k] - p, lo = b[k], hi = b[k + 2];
+            if (Math.abs(d) < 1e-9) { if (p <= lo || p >= hi) return false; continue; }
+            var u = (lo - p) / d, v = (hi - p) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v));
+          }
+          return t0 < t1;
+        }).length;
+      }
+      function put(s, side) { var x = s.x - side * s.nx * (18 + Math.abs(s.nx) * 24), y = s.y - side * s.ny * 18; return { x: x, y: y, box: textBox(x, y, s.str), s: s }; }
+      function add(c) { done.push(c.box); out.push(c); }
+      sides.forEach(function (s) {
+        var a = put(s, 1), b = put(s, -1);
+        if (!hits(a.box)) return add(a);
+        if (!hits(b.box)) return add(b);
+        rest.push(s);
+      });
+      rest.forEach(function (s) {
+        var a = put(s, 1), b = put(s, -1);
+        if (out.some(function (o) { return o.s.loop === s.loop && o.s.str === s.str && o.s.nx * s.nx + o.s.ny * s.ny < -0.999; })) return;
+        add(hits(b.box) < hits(a.box) ? b : a);
+      });
+      return out;
+    }
     function dimsOf(loops, unit, inst) {
-      var out = [], circles = [];
+      var out = [], circles = [], sides = [];
       loops.forEach(function (L) {
         L.forEach(function (q, i) {   // 內角是 90° 的兩條直邊
           var nx = L[(i + 1) % L.length], a = L[(i + L.length - 1) % L.length].p, b = q.p, c = nx.p;
@@ -1963,10 +1995,11 @@ var MT = (function () {
             if (v < 0.45) return;
             if (Math.abs(dx) > 0.5 && Math.abs(dy) > 0.5 && Math.abs(v * 10 - Math.round(v * 10)) > 0.08) return;   // 斜邊不是整齊的數字就不標
             var nx = -dy / l, ny = dx / l;
-            out.push(dimText((s.a[0] + s.b[0]) / 2 - nx * (18 + Math.abs(nx) * 24), (s.a[1] + s.b[1]) / 2 - ny * 18, fmt(v) + '公分', inst));
+            sides.push({ x: (s.a[0] + s.b[0]) / 2, y: (s.a[1] + s.b[1]) / 2, nx: nx, ny: ny, str: fmt(v) + '公分', loop: L });
           }
         });
       });
+      placeDims(sides, out, loops).forEach(function (c) { out.push(dimText(c.x, c.y, c.s.str, inst)); });
       return out;
     }
 
