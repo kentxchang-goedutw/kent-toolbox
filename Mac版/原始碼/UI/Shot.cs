@@ -17,7 +17,7 @@ static class Shot
                 if (a[1].StartsWith("home")) { if (a[1] is "homefav" or "homerecent") w.Home(null, a[1][4..]); else if (a[1].Length > 4) w.Home(Enum.Parse<Cat>(a[1][4..])); await Task.Delay(900); }
                 else if (a[1] == "work") { await w.OpenWork(a[4]); await Task.Delay(1500); }
                 else if (a[1] == "help") { Dialogs.Help(w); await Task.Delay(900); }
-                else if (a[1] == "notebook") { await w.Open("notebook"); await Task.Delay(900); }
+                else if (a[1] is "notebook" or "examfig") { await w.Open(a[1]); await Task.Delay(900); }
                 else if (a[1] == "clock") { await w.Open("clock"); await Task.Delay(1500); }
                 else { await w.Open(a[1]); var p = w.Page!; await p.Add(a.Skip(4).ToList()); if (a.Length > 3 && p.Editor != null) p.Switch(a[3] == "edit"); Prep(p); if (a[3] == "prev" && p.Editor != null) p.Switch(false); for (int i = 0; i < 80 && p.Current == null && a[3] != "edit"; i++) await Task.Delay(150); if (a[3] == "work") { await Task.Delay(700); var g = a[2] + ".gbox"; await p.Work!.SaveTo(g, Environment.GetEnvironmentVariable("SHOT_EMBED") == "1"); Console.WriteLine($"存檔 {new FileInfo(g).Length} 有修改 {p.Work.Dirty}"); await w.OpenWork(g); p = w.Page!; await Task.Delay(1800); if (p.Editor != null) p.Switch(Environment.GetEnvironmentVariable("SHOT_TAB") != "prev"); await Task.Delay(1500); Console.WriteLine($"重開後 {a[1]} 有修改 {p.Work!.Dirty}"); }
                     if (a[3] == "export") _ = p.SaveTo(a[2] + ".out.mp4", false); if (a[3] == "save") await p.SaveTo(a[2] + ".out" + Path.GetExtension(p.Current!.Outputs[0]), p.Current.Outputs.Count > 1); await Task.Delay(900); }

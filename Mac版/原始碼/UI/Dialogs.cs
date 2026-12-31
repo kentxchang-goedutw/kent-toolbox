@@ -19,7 +19,7 @@ public static class Dialogs
     static Window Owner(Visual v) => (Window)TopLevel.GetTopLevel(v)!;
     static StackPanel Buttons(params Control[] c) { var r = Ui.Row(10, c); r.HorizontalAlignment = HorizontalAlignment.Right; r.Margin = new Thickness(0, 16, 0, 0); return r; }
 
-    public static async Task Message(Visual v, string title, string text) { Window w = null!; var ok = Ui.Btn(null, "知道了", () => w.Close(), "primary"); ok.IsDefault = ok.IsCancel = true; w = Win(title, Ui.Col(10, Ui.Row(12, new Sticker { Width = 54, Height = 54, Face = true, Cat = Cat.教學 }, Ui.T(title, "h2")), Ui.T(text), Buttons(ok)), 440); await w.ShowDialog(Owner(v)); }
+    public static async Task Message(Visual v, string title, string text) { Window w = null!; var ok = Ui.Btn(null, "知道了", () => w.Close(), "primary"); ok.IsDefault = ok.IsCancel = true; w = Win(title, Ui.Col(10, Ui.Row(12, new Sticker { Width = 54, Height = 54, Face = true, Cat = Cat.教學 }, Ui.T(title, "h2")), new ScrollViewer { Content = Ui.T(text), MaxHeight = 460 }, Buttons(ok)), 440); await w.ShowDialog(Owner(v)); }
 
     public static async Task<bool> Ask(Visual v, string title, string text, string yes) { bool r = false; Window w = null!; var ok = Ui.Btn(null, yes, () => { r = true; w.Close(); }, "primary"); ok.IsDefault = true; var no = Ui.Btn(null, "取消", () => w.Close()); no.IsCancel = true; w = Win(title, Ui.Col(10, Ui.Row(12, new Sticker { Width = 54, Height = 54, Face = true, Cat = Cat.影片 }, Ui.T(title, "h2")), Ui.T(text), Buttons(no, ok)), 460); await w.ShowDialog(Owner(v)); return r; }
 

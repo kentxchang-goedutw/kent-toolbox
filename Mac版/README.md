@@ -1,6 +1,8 @@
 # 剛好全能工具箱（Mac 版）
 
-和 Windows 版同一套 71 個工具，給 Apple 晶片（M1 以後）的 Mac 使用，建議 macOS 15 以後。
+給 Apple 晶片（M1 以後）的 Mac 使用，建議 macOS 15 以後。
+
+> Mac 下載版目前是 **1.5.0**（71 個工具），還沒有「簡易試卷製圖工具」、「心智圖工具」和「期末評語助手」。1.7.0 的 Mac 版之後提供。
 
 ![剛好全能工具箱 Mac 版首頁](介面預覽.png)
 
@@ -8,7 +10,7 @@ Mac 版的操作差異見[使用說明_Mac版](使用說明_Mac版.md)，各工�
 
 ## 第一次開啟
 
-1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-mac-apple-silicon.zip) 並解壓縮，把「剛好全能工具箱」拖到「應用程式」。
+1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/download/v1.5.0/kent-toolbox-mac-apple-silicon.zip) 並解壓縮，把「剛好全能工具箱」拖到「應用程式」。
 2. 點兩下開啟。出現「無法打開」時，到「系統設定 → 隱私權與安全性」，在下方按「仍要打開」。這是因為程式沒有向 Apple 公證。
 3. 第一次錄音時，系統會詢問麥克風權限，請按「允許」。
 
@@ -21,6 +23,8 @@ Mac 版的操作差異見[使用說明_Mac版](使用說明_Mac版.md)，各工�
 - 不支援 Intel 晶片的 Mac（去背和找臉元件沒有 Intel 版）。
 
 ## 自己打包
+
+原始碼已更新到 1.7.0，下載檔還沒有重新打包。
 
 原始碼在 `原始碼/`，是完整獨立的一份，不需要 Windows 版的檔案。需要 .NET 10 SDK、Xcode Command Line Tools，以及 `brew install meson pkgconf`。
 

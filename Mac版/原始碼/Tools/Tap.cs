@@ -39,8 +39,11 @@ public class TapSubTool : SubBase
 /// <summary>整個網頁包在程式裡的工具：解開到電腦上，用獨立視窗打開。</summary>
 public class WebTool : Tool
 {
-    public readonly string Folder = ""; public readonly string[] Parts = Array.Empty<string>(); public readonly string About = "";
+    public readonly string Folder = ""; public readonly string[] Parts = Array.Empty<string>(); public readonly string About = "", Go = "打開筆記本生成工具";
     public WebTool() { Id = "notebook"; Name = "學期筆記本生成"; Cat = Cat.小幫手; Icon = "book-open"; Input = In.None; Desc = "做一本自己的手寫筆記本，直接列印"; Keys = "筆記本 手帳 聯絡簿 週誌 行事曆 列印 封面 學期"; Folder = "notebook"; Parts = new[] { "index.html", "app.js", "style.css" }; About = "選風格和頁面內容，組成一本學期筆記本，再列印或存成 PDF。\n這個工具會在自己的視窗打開。"; }
+    WebTool(string id, string name, Cat cat, string icon, string desc, string keys, string folder, string go, string about) { Id = id; Name = name; Cat = cat; Icon = icon; Input = In.None; Desc = desc; Keys = keys; Folder = folder; Parts = new[] { "index.html" }; Go = go; About = about; }
+    public static WebTool ExamFigure() => new("examfig", "簡易試卷製圖工具", Cat.教學, "pencil", "出考卷用的數學、自然、社會圖表，複製就能貼到 Word", "試卷 考卷 出題 製圖 圖表 幾何 三角形 座標 函數 電路 實驗器材 透鏡 槓桿 氣候圖 三視圖 黑白", "exam", "打開試卷製圖工具", "從圖表工具箱挑一種圖，改數字或文字，再按「複製圖片」貼到 Word。\n黑白影印的考卷可以先按「黑白線稿」。這個工具會在自己的視窗打開。");
+    public static WebTool MindMap() => new("mindmap", "心智圖工具", Cat.教學, "sitemap", "畫心智圖、挖空做學習單，可匯出圖片、網頁和影片", "心智圖 樹狀圖 概念圖 學習單 簡報 MD markdown", "mindmap", "打開心智圖工具", "新增心智圖或匯入 MD 檔，可切換版型和配色。\n做好後可下載圖片、網頁，或挑節點挖空印成學習單。這個工具會在自己的視窗打開。");
     public override void Run(Job job) { }
     /// <summary>把網頁放到固定的位置，傳回首頁路徑。</summary>
     public string Unpack()

@@ -75,6 +75,17 @@ static partial class SelfTest
     public static int Run(string[] a)
     {
         _in = a[0]; _out = a[1]; if (a.Length > 2) _only = a[2].Split(','); Fonts.Init(); Console.WriteLine("字型：" + string.Join("、", Fonts.Names)); if (File.Exists(Path.Combine(_in, "橫片.mp4"))) return Media(); BigFile(Path.Combine(_in, "大檔.pdf"));
+        T("期末評語", "comment", "", t =>
+        {
+            var c = (CommentTool)t; c.format.V = "Excel＋PDF"; var a = c.New("王小明"); a.Traits = "樂於助人、上課認真聽講"; var b = c.New("陳美麗"); b.Traits = "王小明的好搭檔"; b.Style = "詩意文藝";
+            var p = c.Prompt(); if (p.Contains("王小明") || p.Contains("陳美麗") || !p.Contains("【1】學生01") || !p.Contains("詩意文藝")) throw new Exception("提示詞不對");
+            if (c.Apply("**【1】** 學生01：你很熱心。\n\n【2】學生01的好搭檔，像春天。\n---") != 2 || a.Result != "你很熱心。" || b.Result != "王小明的好搭檔，像春天。") throw new Exception("回覆對不上：" + a.Result + "／" + b.Result);
+            if (c.Apply("王小明：熱心又認真。\n陳美麗：溫柔細心。") != 2 || b.Result != "溫柔細心。") throw new Exception("姓名格式對不上");
+            foreach (var end in new[] { "\n\n---\n希望這些評語對您有幫助！", "\n\n以上評語供您參考。" }) if (c.Apply("【1】你很棒。\n\n【2】你很細心。" + end) != 2 || b.Result != "你很細心。") throw new Exception("結語沒有去掉：" + b.Result);
+            if (c.Apply("【2】（一）甲\n---\n（二）乙") != 1 || !b.Result.Contains("乙")) throw new Exception("第二種寫法不見了");
+            if (CommentTool.Names("座號\t姓名\n1\t林一\n2\t黃二\n3. 張三").Count != 3) throw new Exception("名單");
+            for (int i = 0; i < 30; i++) c.New("學生" + i).Result = string.Concat(Enumerable.Repeat("上課很專心，也樂於幫助同學。", 1 + i % 6));
+        });
         T("練習紙", "practice", "", t => X(t, "標題", "第三課 生字")); T("練習紙橫", "practice", "", t => { C(t, "書寫", "橫書"); C(t, "格線", "田字格"); C(t, "範字", Fonts.Hand); });
         foreach (var k in new[] { "作文稿紙", "英文四線", "方格紙", "橫線筆記", "五線譜" }) T("紙_" + k, "practice", "", t => { C(t, "紙張種類", k); if (k == "作文稿紙") C(t, "方向", "橫式"); });
         T("套印", "names", "旋轉.pdf", t => { for (int i = 0; i < 4; i++) ((NameMergeTool)t).Fields.Add(new Annot { Page = i, Kind = AK.Text, Text = "{座號}號 {姓名}堃", X = 40, Y = 40, Size = 28, Font = Fonts.Round }); });

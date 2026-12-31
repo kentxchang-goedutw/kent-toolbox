@@ -2,6 +2,8 @@
 
 適用版本 1.5.0。71 個工具的操作步驟和 Windows 版相同，請看上一層的[使用說明](../使用說明.md)。這裡只寫 Mac 版不一樣的地方。
 
+> Mac 下載版目前是 **1.5.0**（71 個工具），還沒有「簡易試卷製圖工具」、「心智圖工具」和「期末評語助手」。1.7.0 的 Mac 版之後提供。
+
 ## 需要的電腦
 
 - Apple 晶片（M1 以後）的 Mac。Intel 晶片的 Mac 不能使用。
@@ -9,7 +11,7 @@
 
 ## 安裝和第一次開啟
 
-1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-mac-apple-silicon.zip)，點兩下解壓縮。
+1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/download/v1.5.0/kent-toolbox-mac-apple-silicon.zip)，點兩下解壓縮。
 2. 把「剛好全能工具箱」拖到「應用程式」資料夾，再點兩下開啟。
 3. 出現無法打開的訊息時，先按「完成」，不要丟到垃圾桶。
 4. 到「系統設定 → 隱私權與安全性」，往下找到「剛好全能工具箱」，按「仍要打開」，輸入電腦密碼。

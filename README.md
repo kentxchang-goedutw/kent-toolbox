@@ -1,15 +1,15 @@
 # 剛好全能工具箱
 
-**給國中小老師的 71 個教學行政工具，一個程式就夠用。** 剪影片、上字幕、錄音變逐字稿、做聽力考題、照片打馬賽克、證件照、行事曆、處理 PDF，都不用再到處找網站。
+**給國中小老師的 74 個教學行政工具，一個程式就夠用。** 剪影片、上字幕、錄音變逐字稿、做聽力考題、照片打馬賽克、證件照、行事曆、處理 PDF，都不用再到處找網站。
 
-### [⬇️ 下載 Windows 版](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-windows.zip)　[⬇️ 下載 Mac 版（Apple 晶片）](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-mac-apple-silicon.zip)　[📖 使用說明](使用說明.md)　[📄 Word 版使用說明](使用說明.docx)
+### [⬇️ 下載 Windows 版](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-windows.zip)　[⬇️ 下載 Mac 版 1.5.0（Apple 晶片）](https://github.com/kentxchang-goedutw/kent-toolbox/releases/download/v1.5.0/kent-toolbox-mac-apple-silicon.zip)　[📖 使用說明](使用說明.md)　[📄 Word 版使用說明](使用說明.docx)
 
 ![剛好全能工具箱首頁](介面預覽.png)
 
 - **免費、免安裝**：解壓縮後點兩下就能用，沒有廣告。
 - **檔案不上傳**：全部在自己的電腦處理，語音辨識和人像去背也是。
 - **輸出前先預覽**：先看到、聽到結果，再決定要不要存檔。原本的檔案不會被更動。
-- **做到一半可以存檔**：40 個工具能存成工作檔，下次接著改。
+- **做到一半可以存檔**：41 個工具能存成工作檔，下次接著改。
 
 ## 下載和開啟
 
@@ -24,16 +24,18 @@
 
 ### Mac 版
 
+> Mac 下載版目前是 **1.5.0**（71 個工具），還沒有「簡易試卷製圖工具」、「心智圖工具」和「期末評語助手」。1.7.0 的 Mac 版之後提供。
+
 適用 **Apple 晶片（M1 以後）的 Mac，建議 macOS 15 以後**。Intel 晶片的 Mac 不能使用，macOS 14 還沒有測試過。
 
-1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-mac-apple-silicon.zip)（約 103 MB），點兩下解壓縮。
+1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/download/v1.5.0/kent-toolbox-mac-apple-silicon.zip)（約 103 MB），點兩下解壓縮。
 2. 把「剛好全能工具箱」拖到「應用程式」，再點兩下開啟。
 3. 出現無法打開的訊息時，按「完成」，不要丟到垃圾桶。
 4. 到「系統設定 → 隱私權與安全性」，往下找到「剛好全能工具箱」，按「仍要打開」，輸入電腦密碼。只有第一次需要這樣做，因為程式沒有向 Apple 公證。
 
 操作和 Windows 版相同，不一樣的地方見 [Mac 版使用說明](Mac版/使用說明_Mac版.md)。
 
-所有版本都在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest)。
+所有版本都在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases)。
 
 ## 三個步驟就完成
 
@@ -145,11 +147,11 @@
 
 </details>
 
-## 36 個 PDF 工具
+## PDF 工具和考卷工具
 
-「剛好PDF百寶箱」的工具全部都在，分成五類。
+「剛好PDF百寶箱」的 36 個工具全部都在，另有心智圖工具、簡易試卷製圖工具和期末評語助手（這三個目前只有 Windows 版）。
 
-### 教學好幫手（8 個）
+### 教學好幫手（10 個）
 
 學習單、考卷和教室布置。
 
@@ -162,6 +164,8 @@
 
 | 工具 | 可以做什麼 |
 |---|---|
+| **[心智圖工具](使用說明.md#心智圖工具)** | 畫心智圖或匯入 MD 大綱，多種版型和配色，可做挖空學習單、簡報和影片，匯出圖片或網頁。 |
+| **[簡易試卷製圖工具](使用說明.md#簡易試卷製圖工具)** | 出考卷用的幾何、代數、自然、社會圖表，改數字就重畫，複製貼到 Word，可轉黑白線稿。 |
 | **[練習紙產生器](使用說明.md#練習紙產生器)** | 自動加注音、描寫淡字、九宮格或田字格，也有作文稿紙、英文四線、方格紙。 |
 | **[全班套印](使用說明.md#全班套印)** | 從 Excel 複製名單貼上，把「座號」「姓名」放到要印的位置，一次產生全班的獎狀或通知單。 |
 | **[遮答案做學生版](使用說明.md#遮答案做學生版)** | 自動清除紅字或藍字答案，可同時產生教師版。答案真的從檔案移除，學生複製不出來。 |
@@ -173,7 +177,7 @@
 
 </details>
 
-### 行政小管家（8 個）
+### 行政小管家（9 個）
 
 公文附件、成果冊和簽章。
 
@@ -186,6 +190,7 @@
 
 | 工具 | 可以做什麼 |
 |---|---|
+| **[期末評語助手](使用說明.md#期末評語助手)** | 點選學生特質產生提示詞（14 種評語風格，姓名用代號），把 AI 的回覆貼回名單，輸出 Excel 或 PDF。程式不連任何 AI。 |
 | **[合併成冊](使用說明.md#合併成冊)** | 自動加封面、目錄、附件編號和連續頁碼，保留各檔原本的書籤，也能混放圖片。 |
 | **[簽名、蓋章、填寫](使用說明.md#簽名蓋章填寫)** | 手寫簽名、拍照的印章自動去白底，還有已閱、甲上、與正本相符等印章，以及螢光筆、箭頭。 |
 | **[個資遮蔽](使用說明.md#個資遮蔽)** | 自動找身分證、電話、Email，也可以輸入姓名或自己框選。塗黑的內容會永久移除。 |
@@ -268,9 +273,9 @@ PDF 和圖片、文字、Excel 互相轉換。
 ## 原始碼
 
 - `Windows版/原始碼`：程式的完整原始碼。安裝 .NET 10 SDK 後執行 `build.cmd` 就能打包。
-- `Mac版/原始碼`：Mac 版的完整原始碼，不需要 Windows 版的檔案。打包方式見 [Mac 版說明](Mac版/README.md)。
+- `Mac版/原始碼`：Mac 版的完整原始碼，不需要 Windows 版的檔案。原始碼已更新到 1.7.0，下載檔還沒有重新打包。打包方式見 [Mac 版說明](Mac版/README.md)。
 - `ffmpeg原始碼`：影音元件 FFmpeg 的完整原始碼和編譯方式。
-- 程式檔（exe、zip）超過 GitHub 單一檔案 100 MB 的上限，所以放在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest)。
+- 程式檔（exe、zip）超過 GitHub 單一檔案 100 MB 的上限，所以放在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases)。
 
 ## 授權
 

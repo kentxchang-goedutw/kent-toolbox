@@ -21,10 +21,10 @@ public class WorkFile
     /// <summary>前面 Inputs 個是放進工具的檔案，後面是設定裡選的圖片、音樂等。</summary>
     public List<Item> Files = new(); public int Inputs;
     public List<Setting> Settings = new(); public string Pick = "";
-    public List<Annot>? Annots; public List<Seg>? Segs; public List<SubLine>? Lines, Raw; public List<List<Region>?>? Areas; public List<PageRef>? Pages; public double[]? Box; public List<ReelItem>? Reel; public List<PageSound>? Lesson; public List<PageSound>? Songs; public Dictionary<string, int>? Marks; public int Wav = -1;
+    public List<Annot>? Annots; public List<Seg>? Segs; public List<SubLine>? Lines, Raw; public List<List<Region>?>? Areas; public List<PageRef>? Pages; public double[]? Box; public List<ReelItem>? Reel; public List<PageSound>? Lesson; public List<PageSound>? Songs; public Dictionary<string, int>? Marks; public List<CommentTool.Student>? Class; public int Wav = -1;
     public class PageSound { public int File = -1, Kind, Repeat = 1; public string Script = ""; }
 
-    static readonly HashSet<string> Can = new("calendar lesson tapsub reel vtrim vmerge vshape vmusic vmark vgif autosub subtitle atrim amerge listening record speak transcribe imark ihide collage cutout qr clock practice names cover classsplit merge sign redact watermark pagenumber photobook form organize crop txt2pdf img2pdf bookmark".Split(' '));
+    static readonly HashSet<string> Can = new("comment calendar lesson tapsub reel vtrim vmerge vshape vmusic vmark vgif autosub subtitle atrim amerge listening record speak transcribe imark ihide collage cutout qr clock practice names cover classsplit merge sign redact watermark pagenumber photobook form organize crop txt2pdf img2pdf bookmark".Split(' '));
     /// <summary>輸出後常需要再修改的工具才有工作檔；單純轉檔、檢查的工具沒有。</summary>
     public static bool Supports(Tool t) => Can.Contains(t.Id);
     /// <summary>工作檔裡有還沒遮住的內容，不能直接給別人。</summary>
@@ -49,6 +49,7 @@ public class WorkFile
         if (t is OrganizeTool g) w.Pages = g.Pages.Select(p => new PageRef { File = p.File == null ? -1 : files.IndexOf(p.File), Page = p.Page, Rotate = p.Rotate, W = p.W, H = p.H }).ToList();
         if (t is LessonTool le) { w.Lesson = files.Select(le.Of).Select(p => new PageSound { File = p.Audio == null ? -1 : AddFile(p.Audio), Kind = p.Kind, Script = p.Script }).ToList(); w.Songs = le.Songs.Select(s => new PageSound { File = AddFile(s.Path), Repeat = s.Repeat }).ToList(); }
         if (t is CalendarTool cal) w.Marks = cal.Marks.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
+        if (t is CommentTool cm) w.Class = cm.Students.Select(s => new CommentTool.Student { No = s.No, Name = s.Name, Traits = s.Traits, Style = s.Style, Result = s.Result }).ToList();
         if (t is ReelTool re) w.Reel = files.Select(re.Of).ToList();
         if (t is CropTool c) w.Box = new[] { c.Box.L, c.Box.T, c.Box.R, c.Box.B }; if (t is RecordTool { Wav: { } wav }) w.Wav = AddFile(wav);
         return w;
@@ -147,6 +148,7 @@ public class WorkFile
         }
         t.Pick.Restore(Pick);
         if (Annots != null) { if (t is AnnotTool a) a.Items = Annots; if (t is NameMergeTool n) n.Fields = Annots; }
+        if (Class != null && t is CommentTool cm) cm.Students = Class;
         if (Segs != null && t is ITimeline l) { l.Segs.Clear(); l.Segs.AddRange(Segs); }
         if (Lines != null) { if (t is SubtitleTool st) st.Resume(Lines); else if (t is ILines s) { if (Raw is { Count: > 0 }) s.SetLines(Raw, true); s.SetLines(Lines, false); } }
         if (Areas != null && t is IRegions r) for (int i = 0; i < Math.Min(by.Length, Areas.Count); i++) if (by[i] is { } f && Areas[i] is { } x) r.Areas[f] = x;

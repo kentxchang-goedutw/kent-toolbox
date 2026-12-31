@@ -271,7 +271,7 @@ public static class Registry
         () => new ReelTool(), () => new LessonTool(), () => new TapSubTool(), () => new VideoConvertTool(), () => new VideoTrimTool(), () => new VideoMergeTool(), () => new VideoCompressTool(), () => new VideoShapeTool(), () => new VideoMusicTool(), () => new VideoMarkTool(), () => new VideoSpeedTool(), () => new VideoGifTool(), () => new AutoSubTool(), () => new SubtitleTool(), () => new VideoAudioTool(),
         () => new AudioConvertTool(), () => new AudioTrimTool(), () => new AudioMergeTool(), () => new AudioLevelTool(), () => new AudioCleanTool(), () => new AudioSpeedTool(), () => new ListeningTool(), () => new RecordTool(), () => new SpeakTool(), () => new TranscribeTool(),
         () => new ImageConvertTool(), () => new ImageMarkTool(), () => new ImageHideTool(), () => new ImageCleanTool(), () => new CollageTool(), () => new CutoutTool(),
-        () => new CalendarTool(), () => new QrTool(), () => new ClockTool(), () => new WebTool(),
+        () => new CalendarTool(), () => new CommentTool(), () => new QrTool(), () => new ClockTool(), () => new WebTool(), WebTool.ExamFigure, WebTool.MindMap,
         () => new PracticeTool(), () => new NameMergeTool(), () => new CoverTool(), () => new ClassSplitTool(), () => new NUpTool(), () => new HalfTool(), () => new BookletTool(), () => new PosterTool(),
         () => new BinderTool(), () => new SignTool(), () => new RedactTool(), () => new WatermarkTool(), () => new PageNumberTool(), () => new CompressTool(), () => new PhotoBookTool(), () => new FormTool(),
         () => new OrganizeTool(), () => new SplitTool(), () => new CropTool(), () => new ResizeTool(), () => new InterleaveTool(), () => new EnhanceTool(),

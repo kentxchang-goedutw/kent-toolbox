@@ -15,7 +15,7 @@ public class WebPage : DockPanel
     {
         _t = t; Margin = new Thickness(24, 16, 24, 18);
         var acts = Ui.Row(8, Ui.Heart(t), Ui.Btn("help-circle", null, () => Dialogs.Help((Window)TopLevel.GetTopLevel(this)!), "", "使用說明")); DockPanel.SetDock(acts, Dock.Right); var head = new DockPanel { Margin = new Thickness(0, 0, 0, 14) }; head.Children.Add(acts); head.Children.Add(Ui.Row(14, Ui.Btn("arrow-left", null, back, "", "回到工具列表"), Ui.Badge(t, 54), Ui.Col(1, Ui.T(t.Name, "h1", 24), Ui.T(t.Desc, "sub")))); SetDock(head, Dock.Top); Children.Add(head);
-        var go = Ui.Btn("book-open", "打開筆記本生成工具", Open, "primary"); go.FontSize = 18; go.Padding = new Thickness(30, 14); go.HorizontalAlignment = HorizontalAlignment.Center;
+        var go = Ui.Btn(t.Icon, t.Go, Open, "primary"); go.FontSize = 18; go.Padding = new Thickness(30, 14); go.HorizontalAlignment = HorizontalAlignment.Center;
         var about = Ui.T(t.About, "", 16); about.TextAlignment = Avalonia.Media.TextAlignment.Center; _state.TextAlignment = Avalonia.Media.TextAlignment.Center;
         var c = Ui.Col(18, new Sticker { Width = 130, Height = 118, Face = true, Cat = t.Cat }, about, go, _state); c.VerticalAlignment = VerticalAlignment.Center; c.HorizontalAlignment = HorizontalAlignment.Center; Children.Add(Ui.Card(c)); Open();
     }
