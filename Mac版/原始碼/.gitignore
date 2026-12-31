@@ -1,0 +1,5 @@
+bin/
+obj/
+dist/
+ffmpeg原始碼/work/
+ffmpeg原始碼/out/

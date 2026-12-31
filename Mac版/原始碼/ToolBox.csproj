@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ToolBox</RootNamespace>
+    <AssemblyName>ToolBox</AssemblyName>
+    <Product>剛好全能工具箱</Product>
+    <Description>剛好全能工具箱</Description>
+    <Version>1.5.0</Version>
+    <Company>阿剛老師</Company>
+    <Copyright>Copyright © 2026 阿剛老師（https://kentxchang.blogspot.tw）CC BY-NC-SA 4.0</Copyright>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS0618;NU1903</NoWarn>
+    <SatelliteResourceLanguages>zh-Hant</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)'!=''">
+    <SelfContained>true</SelfContained>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs;Core/*.cs;Tools/*.cs;UI/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageReference Include="BitMiracle.LibTiff.NET" Version="2.4.660" />
+    <PackageReference Include="Markdig" Version="1.8.0" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <PackageReference Include="bblanchon.PDFium.macOS" Version="162.0.8244" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <AvaloniaResource Include="assets/**" Exclude="assets/icon.ico" />
+    <!-- ffmpeg 和文字辨識程式由 build.sh 放進 App 裡 -->
+    <EmbeddedResource Include="embed/*.br;embed/*.onnx;embed/*.txt" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- 程式用不到的 .NET 元件不打包，減少下載大小 -->
+  <ItemGroup><Unused Include="Microsoft.VisualBasic;Microsoft.VisualBasic.Core;System.Private.DataContractSerialization;System.Runtime.Serialization.Xml;System.Runtime.Serialization.Json;System.Threading.Tasks.Dataflow;System.Net.HttpListener;System.Data.Common;System.Data;System.Data.DataSetExtensions;System.Transactions.Local;System.Transactions" /></ItemGroup>
+  <Target Name="DropUnused" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_Drop Include="@(ResolvedFileToPublish)" Condition="'%(Extension)'=='.lib'" />
+      <_Name Include="@(ResolvedFileToPublish->'%(Filename)')" Full="%(ResolvedFileToPublish.Identity)" />
+      <_Hit Include="@(_Name)" Condition="'@(Unused)'=='@(_Name)' and '%(Identity)'!=''" />
+      <_Drop Include="@(_Hit->'%(Full)')" />
+      <ResolvedFileToPublish Remove="@(_Drop)" />
+    </ItemGroup>
+    <Message Importance="high" Text="不打包：@(_Drop->'%(Filename)')" />
+  </Target>
+</Project>

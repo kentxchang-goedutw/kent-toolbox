@@ -2,7 +2,7 @@
 
 **給國中小老師的 71 個教學行政工具，一個程式就夠用。** 剪影片、上字幕、錄音變逐字稿、做聽力考題、照片打馬賽克、證件照、行事曆、處理 PDF，都不用再到處找網站。
 
-### [⬇️ 下載 Windows 版](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-windows.zip)　[📖 使用說明](使用說明.md)　[📄 Word 版使用說明](使用說明.docx)
+### [⬇️ 下載 Windows 版](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-windows.zip)　[⬇️ 下載 Mac 版（Apple 晶片）](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-mac-apple-silicon.zip)　[📖 使用說明](使用說明.md)　[📄 Word 版使用說明](使用說明.docx)
 
 ![剛好全能工具箱首頁](介面預覽.png)
 
@@ -13,12 +13,25 @@
 
 ## 下載和開啟
 
+### Windows 版
+
 適用 **Windows 10（1809 以後）、Windows 11，64 位元**。
 
 1. 下載 [kent-toolbox-windows.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-windows.zip)（約 103 MB）。
 2. 在檔案上按右鍵，選「解壓縮全部」。
 3. 點兩下「剛好全能工具箱.exe」。第一次開啟需要等幾秒鐘。
 4. 出現藍色的「Windows 已保護您的電腦」時，按「其他資訊」，再按「仍要執行」。這是因為程式沒有購買簽章。
+
+### Mac 版
+
+適用 **Apple 晶片（M1 以後）的 Mac，建議 macOS 15 以後**。Intel 晶片的 Mac 不能使用，macOS 14 還沒有測試過。
+
+1. 下載 [kent-toolbox-mac-apple-silicon.zip](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest/download/kent-toolbox-mac-apple-silicon.zip)（約 103 MB），點兩下解壓縮。
+2. 把「剛好全能工具箱」拖到「應用程式」，再點兩下開啟。
+3. 出現無法打開的訊息時，按「完成」，不要丟到垃圾桶。
+4. 到「系統設定 → 隱私權與安全性」，往下找到「剛好全能工具箱」，按「仍要打開」，輸入電腦密碼。只有第一次需要這樣做，因為程式沒有向 Apple 公證。
+
+操作和 Windows 版相同，不一樣的地方見 [Mac 版使用說明](Mac版/使用說明_Mac版.md)。
 
 所有版本都在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest)。
 
@@ -243,20 +256,21 @@ PDF 和圖片、文字、Excel 互相轉換。
 ## 使用前請知道
 
 - 語音辨識第一次使用要下載辨識檔（550 MB 或 180 MB），之後不用網路。人名、數字、臺語和多人同時說話容易聽錯，請自己核對。
-- 語音辨識需要支援 AVX2 的處理器（大約 2013 年以後的電腦）。
+- Windows 版的語音辨識需要支援 AVX2 的處理器（大約 2013 年以後的電腦）。
 - 自動找臉可能漏掉側臉、戴口罩或太小的臉，上傳前請逐張檢查。
 - 人像去背適合清楚的人像，物品和動物效果有限。
 - 證件照請以該單位公布的規格為準。
 - 有版權保護的影片無法處理。
-- 「圖片文字辨識」和「文字轉語音」使用 Windows 內建功能，可用的語言和聲音依電腦而不同。
+- 「圖片文字辨識」和「文字轉語音」使用 Windows 或 macOS 內建功能，可用的語言和聲音依電腦而不同。
 - 「表格轉 Excel」依文字位置判斷，合併儲存格需要自己調整。
 - 「簽名」是圖片簽名，不是有憑證的電子簽章。
 
 ## 原始碼
 
 - `Windows版/原始碼`：程式的完整原始碼。安裝 .NET 10 SDK 後執行 `build.cmd` 就能打包。
+- `Mac版/原始碼`：Mac 版的完整原始碼，不需要 Windows 版的檔案。打包方式見 [Mac 版說明](Mac版/README.md)。
 - `ffmpeg原始碼`：影音元件 FFmpeg 的完整原始碼和編譯方式。
-- exe 和 zip 超過 GitHub 單一檔案 100 MB 的上限，所以放在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest)。
+- 程式檔（exe、zip）超過 GitHub 單一檔案 100 MB 的上限，所以放在 [Releases](https://github.com/kentxchang-goedutw/kent-toolbox/releases/latest)。
 
 ## 授權
 

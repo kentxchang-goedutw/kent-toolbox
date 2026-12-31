@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>tw.kentxchang.toolbox</string>
+  <key>CFBundleName</key><string>剛好全能工具箱</string>
+  <key>CFBundleDisplayName</key><string>剛好全能工具箱</string>
+  <key>CFBundleExecutable</key><string>ToolBox</string>
+  <key>CFBundleIconFile</key><string>app</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.5.0</string>
+  <key>CFBundleVersion</key><string>1.5.0</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh_TW</string>
+  <key>CFBundleLocalizations</key><array><string>zh_TW</string></array>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSHumanReadableCopyright</key><string>Copyright © 2026 阿剛老師．CC BY-NC-SA 4.0</string>
+  <key>NSMicrophoneUsageDescription</key><string>錄音機和講義影片的旁白錄音需要使用麥克風。</string>
+  <key>NSDesktopFolderUsageDescription</key><string>用來讀取桌面上的檔案，並儲存結果。</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>用來讀取「文件」裡的檔案，並儲存結果。</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>用來讀取「下載項目」裡的檔案，並儲存結果。</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>用來讀取隨身碟或外接硬碟裡的檔案，並儲存結果。</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>用來讀取網路磁碟裡的檔案，並儲存結果。</string>
+  <key>CFBundleDocumentTypes</key><array>
+    <dict><key>CFBundleTypeName</key><string>剛好全能工具箱工作檔</string><key>CFBundleTypeRole</key><string>Editor</string><key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>tw.kentxchang.toolbox.gbox</string></array></dict>
+    <dict><key>CFBundleTypeName</key><string>PDF、圖片、影片和聲音</string><key>CFBundleTypeRole</key><string>Viewer</string><key>LSHandlerRank</key><string>Alternate</string>
+      <key>LSItemContentTypes</key><array><string>com.adobe.pdf</string><string>public.image</string><string>public.movie</string><string>public.audio</string></array></dict>
+  </array>
+  <key>UTExportedTypeDeclarations</key><array>
+    <dict><key>UTTypeIdentifier</key><string>tw.kentxchang.toolbox.gbox</string><key>UTTypeDescription</key><string>剛好全能工具箱工作檔</string><key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>gbox</string></array></dict></dict>
+  </array>
+</dict></plist>
