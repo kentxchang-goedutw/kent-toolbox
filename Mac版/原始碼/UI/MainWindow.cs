@@ -36,7 +36,7 @@ public class MainWindow : Window
         _body.HorizontalContentAlignment = HorizontalAlignment.Stretch; _body.VerticalContentAlignment = VerticalAlignment.Stretch; Content = _body;
         DragDrop.SetAllowDrop(this, true); AddHandler(DragDrop.DragOverEvent, (_, e) => e.DragEffects = e.Data.Contains(DataFormats.Files) ? DragDropEffects.Copy : DragDropEffects.None); AddHandler(DragDrop.DropEvent, async (_, e) => { var f = e.Data.GetFiles()?.Select(x => x.TryGetLocalPath()).Where(x => x != null).SelectMany(x => Directory.Exists(x) ? Directory.GetFiles(x!).OrderBy(y => y, StringComparer.CurrentCulture).Where(y => y.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) || y.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) || Img.IsImage(y) || Ff.IsMedia(y)) : new[] { x! }).ToList(); if (f is { Count: > 0 }) await Dropped(f); });
         AddHandler(KeyDownEvent, async (_, e) => { if ((e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) == 0 || (e.KeyModifiers & KeyModifiers.Alt) != 0) return; if (e.Key == Key.S && Work != null) { e.Handled = true; await Work.Save((e.KeyModifiers & KeyModifiers.Shift) != 0); } else if (e.Key == Key.O) { e.Handled = true; await PickWork(); } });
-        Closing += async (_, e) => { if (!_force && (Page is { Busy: true } || Work is { Dirty: true })) { e.Cancel = true; if (await Leave()) { _force = true; Close(); } return; } Page?.Close(); Ff.KillAll(); }; Opened += (_, _) => FitScreen(); Home(null);
+        Closing += async (_, e) => { if (!_force && (Page is { Busy: true } || _body.Content is DownloadPage { Busy: true } || Work is { Dirty: true })) { e.Cancel = true; if (await Leave()) { _force = true; Close(); } return; } Page?.Close(); Ff.KillAll(); }; Opened += (_, _) => FitScreen(); Home(null);
     }
     /// <summary>筆電螢幕較矮或有放大比例時，縮小視窗，讓標題列和輸出按鈕都看得到。</summary>
     void FitScreen()
@@ -46,7 +46,7 @@ public class MainWindow : Window
         Position = new PixelPoint(sc.WorkingArea.X + (int)(Math.Max(0, aw - w - fw) / 2 * k), sc.WorkingArea.Y + (int)(Math.Max(0, ah - h - fh) / 2 * k));
     }
     /// <summary>還在輸出、辨識或錄音時，離開前先問。</summary>
-    async Task<bool> Leave() { if (_asking) return false; _asking = true; try { return (Page is not { Busy: true } || await Dialogs.Ask(this, "還沒有完成", "這個工具還在處理，離開就會停止，結果不會保留。", "停止並離開")) && (Work == null || await Work.Leave()); } finally { _asking = false; } }
+    async Task<bool> Leave() { if (_asking) return false; _asking = true; try { return ((Page is not { Busy: true } && _body.Content is not DownloadPage { Busy: true }) || await Dialogs.Ask(this, "還沒有完成", "這個工具還在處理，離開就會停止，結果不會保留。", "停止並離開")) && (Work == null || await Work.Leave()); } finally { _asking = false; } }
     bool _asking;
     bool _force;
     public async Task Dropped(List<string> f) { if (f.FirstOrDefault(WorkFile.Is) is { } wf) { await OpenWork(wf); return; } if (Page != null) { if (Page.Tool.Input != In.None) await Page.Add(f); return; } _pending = f; Hint(); }
@@ -122,6 +122,7 @@ public class MainWindow : Window
     {
         Mine.Use(t.Id); async void Back() { if (await Leave()) Home(_cat, _tab); }
         if (t is WebTool wt) { Page = null; _body.Content = new WebPage(wt, Back); }
+        else if (t is DownloadTool dl) { Page = null; _body.Content = new DownloadPage(dl, Back); }
         else if (t is ClockTool c) _body.Content = _clock = new ClockPage(c, Back, o); else _body.Content = Page = new ToolPage(t, Back, o);
     }
     Button Tile(Tool t, Control content, IBrush bg, bool sort)

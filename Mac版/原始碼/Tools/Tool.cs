@@ -268,7 +268,7 @@ public static class Registry
     };
     static readonly Func<Tool>[] Makers =
     {
-        () => new ReelTool(), () => new LessonTool(), () => new TapSubTool(), () => new VideoConvertTool(), () => new VideoTrimTool(), () => new VideoMergeTool(), () => new VideoCompressTool(), () => new VideoShapeTool(), () => new VideoMusicTool(), () => new VideoMarkTool(), () => new VideoSpeedTool(), () => new VideoGifTool(), () => new AutoSubTool(), () => new SubtitleTool(), () => new VideoAudioTool(),
+        () => new ReelTool(), () => new LessonTool(), () => new TapSubTool(), () => new VideoConvertTool(), () => new VideoTrimTool(), () => new VideoMergeTool(), () => new VideoCompressTool(), () => new VideoShapeTool(), () => new VideoMusicTool(), () => new VideoMarkTool(), () => new VideoSpeedTool(), () => new VideoGifTool(), () => new AutoSubTool(), () => new SubtitleTool(), () => new VideoAudioTool(), () => new DownloadTool(),
         () => new AudioConvertTool(), () => new AudioTrimTool(), () => new AudioMergeTool(), () => new AudioLevelTool(), () => new AudioCleanTool(), () => new AudioSpeedTool(), () => new ListeningTool(), () => new RecordTool(), () => new SpeakTool(), () => new TranscribeTool(),
         () => new ImageConvertTool(), () => new ImageMarkTool(), () => new ImageHideTool(), () => new ImageCleanTool(), () => new CollageTool(), () => new CutoutTool(),
         () => new CalendarTool(), () => new CommentTool(), () => new QrTool(), () => new ClockTool(), () => new WebTool(), WebTool.ExamFigure, WebTool.MindMap,

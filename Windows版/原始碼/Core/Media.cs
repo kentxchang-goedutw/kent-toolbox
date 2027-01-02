@@ -54,7 +54,7 @@ public static class Ff
     {
         var p = Process.Start(Info(new[] { "-hide_banner", "-loglevel", "error", "-nostdin" }.Concat(args)))!; p.ErrorDataReceived += (_, _) => { }; p.BeginErrorReadLine(); Track(p); return p;
     }
-    static void Track(Process p) { lock (Running) Running.Add(p); p.EnableRaisingEvents = true; p.Exited += (_, _) => { lock (Running) Running.Remove(p); }; if (p.HasExited) lock (Running) Running.Remove(p); }
+    public static void Track(Process p) { lock (Running) Running.Add(p); p.EnableRaisingEvents = true; p.Exited += (_, _) => { lock (Running) Running.Remove(p); }; if (p.HasExited) lock (Running) Running.Remove(p); }
 
     /// <summary>執行到完成，回傳訊息文字。total 是輸出長度（秒），用來計算進度。</summary>
     public static string Run(IEnumerable<string> args, CancellationToken ct = default, double total = 0, Action<double>? step = null, string level = "warning", bool check = true)
